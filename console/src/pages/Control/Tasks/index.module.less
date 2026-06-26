@@ -1,0 +1,283 @@
+.tasksPage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.splitLayout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  gap: 1px;
+  background: #eae9e7;
+}
+
+/* ── Left panel (task list) ────────────────────────────────────────────────── */
+
+.leftPanel {
+  width: 300px;
+  min-width: 260px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.taskListHeader {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.taskListTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(20, 20, 19, 0.88);
+}
+
+.taskList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.taskListItem {
+  padding: 12px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-bottom: 4px;
+
+  &:hover {
+    background: #f5f5f5;
+  }
+
+  &.taskListItemActive {
+    background: #e6f4ff;
+  }
+}
+
+.taskListItemName {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(20, 20, 19, 0.88);
+}
+
+.taskListItemDesc {
+  font-size: 12px;
+  color: rgba(20, 20, 19, 0.45);
+  margin-top: 4px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.taskListEmpty {
+  padding: 40px 20px;
+  text-align: center;
+  color: rgba(20, 20, 19, 0.35);
+  font-size: 14px;
+}
+
+/* ── Right area (chat + webview) ────────────────────────────────────────────── */
+
+.rightArea {
+  flex: 1;
+  background: #fff;
+  display: flex;
+  overflow: hidden;
+  gap: 1px;
+}
+
+.chatPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.chatIframe {
+  width: 100%;
+  flex: 1;
+  border: none;
+}
+
+.webviewPanel {
+  width: 480px;
+  min-width: 320px;
+  border-left: 1px solid #eae9e7;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.webviewHeader {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+  background: #fafafa;
+}
+
+.webviewTitle {
+  font-size: 12px;
+  color: rgba(20, 20, 19, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.webviewActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.webviewActionBtn {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  color: rgba(20, 20, 19, 0.45);
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.15s;
+
+  &:hover {
+    color: rgba(20, 20, 19, 0.88);
+    background: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.webviewIframe {
+  width: 100%;
+  flex: 1;
+  border: none;
+}
+
+.webviewEmpty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #fafafa;
+}
+
+.webviewEmptyIcon {
+  font-size: 36px;
+  opacity: 0.3;
+}
+
+.webviewEmptyText {
+  font-size: 13px;
+  color: rgba(20, 20, 19, 0.35);
+}
+
+.chatPlaceholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.chatPlaceholderIcon {
+  font-size: 48px;
+  opacity: 0.3;
+}
+
+.chatPlaceholderText {
+  font-size: 15px;
+  color: rgba(20, 20, 19, 0.35);
+}
+
+/* ── Dark mode ─────────────────────────────────────────────────────────────── */
+:global(.dark-mode) {
+  .splitLayout {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .leftPanel {
+    background: #1f1f1f;
+  }
+
+  .taskListHeader {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .taskListTitle {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .taskListItem {
+    &:hover {
+      background: #2a2a2a;
+    }
+
+    &.taskListItemActive {
+      background: rgba(22, 119, 255, 0.15);
+    }
+  }
+
+  .taskListItemName {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .taskListItemDesc {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .taskListEmpty {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  .rightArea {
+    background: #1f1f1f;
+  }
+
+  .webviewPanel {
+    border-left-color: rgba(255, 255, 255, 0.1);
+    background: #1f1f1f;
+  }
+
+  .webviewHeader {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    background: #262626;
+  }
+
+  .webviewTitle {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .webviewActionBtn {
+    color: rgba(255, 255, 255, 0.45);
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  .webviewEmpty {
+    background: #181818;
+  }
+
+  .webviewEmptyText {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  .chatPlaceholderText {
+    color: rgba(255, 255, 255, 0.35);
+  }
+}
